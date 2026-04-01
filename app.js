@@ -4,6 +4,7 @@
  * 
  * Tự động tạo bài viết SEO chuẩn E-E-A-T 
  * từ danh sách từ khóa đầu vào.
+ * vvtn94 test
  */
 
 // ============================================================
@@ -623,12 +624,12 @@ ${outlineMd}`;
             systemInstruction: { parts: [{ text: "You are a practical SEO writer. Always reply in Vietnamese. Keep articles under the word limit. Use a friendly, natural tone." }] }
         })
     });
-    
+
     if (!res.ok) {
         const errorData = await res.json();
         throw new Error(errorData.error?.message || 'Lỗi gọi API Google');
     }
-    
+
     const data = await res.json();
     return data.candidates[0].content.parts[0].text;
 }
@@ -670,12 +671,12 @@ ${outlineMd}`;
             ]
         })
     });
-    
+
     if (!res.ok) {
         const errorData = await res.json();
         throw new Error(errorData.error?.message || 'Lỗi gọi API OpenRouter');
     }
-    
+
     const data = await res.json();
     if (!data.choices || !data.choices[0] || !data.choices[0].message) {
         throw new Error('API trả về dữ liệu rỗng');
@@ -696,8 +697,8 @@ async function generateArticles() {
     const tone = document.querySelector('input[name="tone"]:checked')?.value || 'expert';
     const ctaText = document.getElementById('ctaText').value.trim();
     const aiProvider = document.getElementById('aiProvider')?.value || 'gemini';
-    const apiKey = aiProvider === 'gemini' 
-        ? document.getElementById('geminiApiKey')?.value.trim() 
+    const apiKey = aiProvider === 'gemini'
+        ? document.getElementById('geminiApiKey')?.value.trim()
         : document.getElementById('openrouterApiKey')?.value.trim();
     const orModel = document.getElementById('openrouterModel')?.value.trim() || 'google/gemini-2.5-flash';
 
@@ -744,7 +745,7 @@ async function generateArticles() {
                 } else {
                     fullContent = await callOpenRouter(rawMarkdown, apiKey, orModel, tone, wordCount);
                 }
-                
+
                 // Remove Markdown codeblocks sometimes returned by AI despite instructions
                 fullContent = fullContent.replace(/^```html\s*/i, '').replace(/\s*```$/i, '').trim();
 
