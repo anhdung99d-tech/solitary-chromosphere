@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EzSeo — Hệ thống SEO Content Tự Động</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Ambient background -->
+    <div class="ambient-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-title">EzSeo</span>
+                        <span class="logo-subtitle">Content System</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-tab="generator">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                    <span>Tạo bài viết</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="queue">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    <span>Hàng đợi</span>
+                    <span class="nav-badge" id="queueBadge">0</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="history">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+                    <span>Lịch sử</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="settings">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span>Cấu hình</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="version-info">v1.0.0 — Built by Antigravity</div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header Bar -->
+            <header class="topbar">
+                <button class="menu-toggle" id="menuToggle">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+                <h1 class="topbar-title" id="pageTitle">Tạo Bài Viết SEO</h1>
+                <div class="topbar-actions">
+                    <div class="stats-chip">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                        <span id="totalArticles">0</span> bài đã tạo
+                    </div>
+                </div>
+            </header>
+
+            <!-- Tab: Generator -->
+            <section class="tab-content active" id="tab-generator">
+                <div class="generator-layout">
+                    <!-- Left: Input Panel -->
+                    <div class="panel input-panel">
+                        <div class="panel-header">
+                            <h2 class="panel-title">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                                Nhập Từ Khóa
+                            </h2>
+                            <span class="panel-hint">Mỗi dòng 1 từ khóa chính</span>
+                        </div>
+
+                        <div class="panel-body">
+                            <!-- Brand name -->
+                            <div class="form-group">
+                                <label class="form-label">Thương hiệu / Tên công ty</label>
+                                <input type="text" class="form-input" id="brandName" value="EzSeo" placeholder="VD: EzSeo">
+                            </div>
+
+                            <!-- Service domain -->
+                            <div class="form-group">
+                                <label class="form-label">Lĩnh vực dịch vụ</label>
+                                <input type="text" class="form-input" id="serviceDomain" value="Sửa chữa điện nước, điện lạnh tại nhà" placeholder="VD: Sửa chữa điện nước tại nhà">
+                            </div>
+
+                            <!-- Website URL -->
+                            <div class="form-group">
+                                <label class="form-label">Website URL</label>
+                                <input type="text" class="form-input" id="websiteUrl" value="https://ezseo.vn" placeholder="VD: https://ezseo.vn">
+                            </div>
+
+                            <!-- Main Keywords -->
+                            <div class="form-group">
+                                <label class="form-label">
+                                    Từ khóa chính
+                                    <span class="label-hint">(mỗi dòng 1 keyword)</span>
+                                </label>
+                                <textarea class="form-textarea" id="mainKeywords" rows="6" placeholder="aptomat nhảy liên tục&#10;máy lạnh không lạnh&#10;sửa ống nước bị rò rỉ&#10;bếp từ báo lỗi E0"></textarea>
+                                <div class="keyword-counter">
+                                    <span id="keywordCount">0</span> từ khóa
+                                </div>
+                            </div>
+
+                            <!-- Sub Keywords per main -->
+                            <div class="form-group">
+                                <label class="form-label">
+                                    Từ khóa phụ cho mỗi bài
+                                    <span class="label-hint">(phân cách bằng dấu phẩy, mỗi dòng ứng với 1 keyword chính)</span>
+                                </label>
+                                <textarea class="form-textarea" id="subKeywords" rows="6" placeholder="cầu dao tự nhảy, CB tự ngắt, nguyên nhân aptomat nhảy, sửa aptomat bị nhảy&#10;điều hòa chạy nhưng không mát, máy lạnh yếu gió&#10;thợ sửa ống nước tại nhà, ống nước vỡ&#10;sửa bếp từ tại nhà, mã lỗi bếp từ"></textarea>
+                            </div>
+
+                            <!-- Article Template -->
+                            <div class="form-group">
+                                <label class="form-label">Mẫu bài viết</label>
+                                <select class="form-select" id="articleTemplate">
+                                    <option value="troubleshoot">🔧 Hướng dẫn sửa chữa / Khắc phục sự cố</option>
+                                    <option value="howto">📋 Hướng dẫn cách làm (How-to)</option>
+                                    <option value="review">⭐ Đánh giá / So sánh sản phẩm</option>
+                                    <option value="listicle">📌 Bài viết dạng danh sách (Top X)</option>
+                                    <option value="pillar">📚 Bài Pillar / Tổng hợp kiến thức</option>
+                                </select>
+                            </div>
+
+                            <!-- Tone -->
+                            <div class="form-group">
+                                <label class="form-label">Tone giọng</label>
+                                <div class="tone-options">
+                                    <label class="tone-chip active">
+                                        <input type="radio" name="tone" value="expert" checked> Chuyên gia
+                                    </label>
+                                    <label class="tone-chip">
+                                        <input type="radio" name="tone" value="friendly"> Thân thiện
+                                    </label>
+                                    <label class="tone-chip">
+                                        <input type="radio" name="tone" value="urgent"> Khẩn cấp
+                                    </label>
+                                    <label class="tone-chip">
+                                        <input type="radio" name="tone" value="educational"> Giáo dục
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- CTA -->
+                            <div class="form-group">
+                                <label class="form-label">CTA (Call to Action)</label>
+                                <input type="text" class="form-input" id="ctaText" value="👉 Xem tại hệ thống EzSeo | Hotline: 0967.509.033" placeholder="Nội dung kêu gọi hành động cuối bài">
+                            </div>
+
+                            <!-- Generate Button -->
+                            <button class="btn-generate" id="btnGenerate" onclick="generateArticles()">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                                <span>Tạo Tất Cả Bài Viết</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Preview Panel -->
+                    <div class="panel preview-panel">
+                        <div class="panel-header">
+                            <h2 class="panel-title">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                                Xem Trước Bài Viết
+                            </h2>
+                            <div class="preview-actions">
+                                <button class="btn-icon" id="btnCopyAll" onclick="copyCurrentArticle()" title="Copy bài viết">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                </button>
+                                <button class="btn-icon" id="btnDownload" onclick="downloadCurrentArticle()" title="Tải xuống .md">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                </button>
+                                <button class="btn-icon" id="btnDownloadAll" onclick="downloadAllArticles()" title="Tải tất cả">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                    <span style="font-size:10px;margin-left:2px">ALL</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Article Navigation Tabs -->
+                        <div class="article-tabs" id="articleTabs">
+                            <div class="empty-state">
+                                <div class="empty-icon">
+                                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10,9 9,9 8,9"/></svg>
+                                </div>
+                                <p>Nhập từ khóa và nhấn <strong>"Tạo Tất Cả"</strong> để bắt đầu</p>
+                            </div>
+                        </div>
+
+                        <!-- Article Preview -->
+                        <div class="article-preview" id="articlePreview">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: Queue -->
+            <section class="tab-content" id="tab-queue">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                            Hàng Đợi Xử Lý
+                        </h2>
+                    </div>
+                    <div class="queue-list" id="queueList">
+                        <div class="empty-state">
+                            <div class="empty-icon">
+                                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                            </div>
+                            <p>Chưa có bài viết nào trong hàng đợi</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: History -->
+            <section class="tab-content" id="tab-history">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+                            Lịch Sử Bài Viết
+                        </h2>
+                        <button class="btn-text" onclick="clearHistory()">Xóa tất cả</button>
+                    </div>
+                    <div class="history-list" id="historyList">
+                        <div class="empty-state">
+                            <div class="empty-icon">
+                                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+                            </div>
+                            <p>Chưa có bài viết nào đã tạo</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab: Settings -->
+            <section class="tab-content" id="tab-settings">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                            Cấu Hình
+                        </h2>
+                    </div>
+                    <div class="panel-body settings-body">
+                        <div class="settings-section">
+                            <h3>Tích hợp AI</h3>
+                            <div class="form-group">
+                                <label class="form-label">Nhà cung cấp AI (Provider)</label>
+                                <select class="form-select" id="aiProvider">
+                                    <option value="gemini">Google Gemini API (Mặc định)</option>
+                                    <option value="openrouter">OpenRouter API</option>
+                                </select>
+                            </div>
+                            <!-- Gemini Settings -->
+                            <div class="form-group" id="geminiSettings">
+                                <label class="form-label">Gemini API Key</label>
+                                <input type="password" class="form-input" id="geminiApiKey" placeholder="Nhập Gemini API Key">
+                            </div>
+                            <!-- OpenRouter Settings -->
+                            <div class="form-group" id="openrouterSettings" style="display:none;">
+                                <label class="form-label">OpenRouter API Key</label>
+                                <input type="password" class="form-input" id="openrouterApiKey" placeholder="Nhập OpenRouter API Key" style="margin-bottom:8px;">
+                                <label class="form-label">Model (Ví dụ: google/gemini-2.5-flash)</label>
+                                <input type="text" class="form-input" id="openrouterModel" value="google/gemini-2.5-flash" placeholder="VD: google/gemini-2.5-flash">
+                            </div>
+                            <span class="label-hint" style="display:block;margin-top:4px;font-size:12px;color:var(--text-secondary);">Mã API lưu cục bộ trên máy. Chọn Provider có sẵn key để tự động viết bài hoàn chỉnh.</span>
+                        </div>
+                        <div class="settings-section">
+                            <h3>Cấu hình SEO mặc định</h3>
+                            <div class="form-group">
+                                <label class="form-label">Độ dài mục tiêu bài viết (từ)</label>
+                                <input type="number" class="form-input" id="minWords" value="2000" min="500" max="5000">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Mật độ từ khóa chính (%)</label>
+                                <input type="number" class="form-input" id="keywordDensity" value="1.5" min="0.5" max="3" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Số heading H2 tối thiểu</label>
+                                <input type="number" class="form-input" id="minH2" value="5" min="3" max="10">
+                            </div>
+                        </div>
+                        <div class="settings-section">
+                            <h3>Template Internal Link</h3>
+                            <div class="form-group">
+                                <label class="form-label">Đường dẫn dịch vụ điện</label>
+                                <input type="text" class="form-input" id="linkDien" value="/dich-vu-sua-dien">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Đường dẫn dịch vụ nước</label>
+                                <input type="text" class="form-input" id="linkNuoc" value="/dich-vu-sua-nuoc">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Đường dẫn dịch vụ điện lạnh</label>
+                                <input type="text" class="form-input" id="linkDienLanh" value="/dich-vu-dien-lanh">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Link CTA</label>
+                                <input type="text" class="form-input" id="linkApp" value="https://ezseo.vn">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast notification -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
